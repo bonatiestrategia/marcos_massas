@@ -99,11 +99,16 @@ tipografia é redesenho, não ajuste. Documentado no `REVISAO-IMPECCABLE.md`.
 
 ## Oportunidades, em ordem de retorno
 
-1. **Dados estruturados na `/contato/`.** A página tem endereço, telefone e horário em texto, mas
+1. **Trocar o link do Facebook pelo endereço canônico.** O que está publicado é um link de
+   *compartilhamento* (`facebook.com/share/1AHcVCikuM/`), que funciona por redirecionamento. O
+   endereço próprio da página (`facebook.com/NomeDaPágina`) é mais estável, aparece legível para
+   quem passa o mouse, e é o que o `sameAs` do `JSON-LD` deveria declarar para o Google ligar o
+   site ao perfil com segurança. ~2 minutos, assim que o endereço estiver em mãos.
+2. **Dados estruturados na `/contato/`.** A página tem endereço, telefone e horário em texto, mas
    nenhum `JSON-LD`. Repetir ali o `FoodEstablishment` ajuda a busca local. ~15 minutos.
-2. **O logo pesa 50 KB** num PNG exibido com 168px de largura. Em WebP, cairia para uns 8 KB — e ele
+3. **O logo pesa 50 KB** num PNG exibido com 168px de largura. Em WebP, cairia para uns 8 KB — e ele
    é baixado em todas as páginas. ~15 minutos.
-3. **Google Business Profile.** Não é item de site, mas para uma fábrica que vende para a vizinhança
+4. **Google Business Profile.** Não é item de site, mas para uma fábrica que vende para a vizinhança
    comercial rende mais que qualquer ajuste desta lista. O endereço e o horário já estão coerentes
    entre site e dados estruturados, que é o que o Google cruza.
 

@@ -221,6 +221,26 @@ body {
 .doc a.botao:hover, .botao:hover { background: var(--vermelho-fundo); border-color: var(--vermelho-fundo); color: var(--branco); }
 .botao svg { width: 20px; height: 20px; flex: 0 0 auto; }
 
+/* --- redes sociais --------------------------------------------------------- */
+.redes { list-style: none; margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+.redes a {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 48px;
+  padding: .625rem 1.25rem;
+  border: 1px solid var(--cinza-linha);
+  border-radius: 2px;
+  color: var(--tinta);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .9375rem;
+  transition: border-color .15s, background .15s;
+}
+.redes a:hover { border-color: var(--tinta); background: var(--mesa); color: var(--tinta); }
+.redes svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--tinta-media); }
+.redes a:hover svg { color: var(--vermelho-tinta); }
+
 /* --- mapa sob demanda ------------------------------------------------------ */
 .mapa {
   margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
