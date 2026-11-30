@@ -263,8 +263,9 @@ body {
 }
 .rodape p, .rodape li { font-size: .9375rem; color: var(--tinta-media); margin: 0; }
 .rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
-/* Telefone no rodapé é link de ação, não prosa: merece alvo de dedo. */
-.rodape li > a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 44px; }
+/* Telefone e e-mail no rodapé são links de ação, não prosa: alvo de dedo. */
+.rodape li > a[href^="tel:"],
+.rodape li > a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
 .rodape a { color: var(--tinta-media); }
 .rodape a:hover { color: var(--vermelho-tinta); }
 .rodape .marca { margin-bottom: .85rem; width: clamp(118px, 13vw, 140px); }

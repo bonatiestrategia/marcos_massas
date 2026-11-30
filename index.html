@@ -801,6 +801,9 @@ html { scroll-behavior: smooth; }
 .rodape__horario { grid-column: 10 / span 3; }
 .rodape__dados ul, .rodape__horario ul { list-style: none; margin: 0; padding: 0; font-size: 1rem; color: var(--tinta-media); }
 .rodape__dados li, .rodape__horario li { margin-bottom: .3rem; }
+/* Telefone e e-mail são links de ação: alvo de toque de 44px, sem mudar o texto. */
+.rodape__horario li > a[href^="tel:"],
+.rodape__horario li > a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
 /* Faixa legal: links que o Google Ads espera encontrar e que a LGPD torna
    obrigatórios quando o site mede o visitante. */
 .rodape__legal {
@@ -1298,6 +1301,7 @@ html { scroll-behavior: smooth; }
     <div class="rodape__horario">
       <ul>
         <li><a class="rodape__wa" href="tel:+5511939530387">WhatsApp (11) 93953-0387</a></li>
+        <li><a href="mailto:marcossalgados058@gmail.com">marcossalgados058@gmail.com</a></li>
         <li>Segunda a sexta, das 7h às 17h</li>
       </ul>
     </div>

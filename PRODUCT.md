@@ -91,6 +91,7 @@ explicitamente **orgânico**.
 | Horário | **Segunda a sexta, das 7h às 17h** (`Mo-Fr 07:00-17:00` no schema.org) |
 | CEP | **03716-190** — confirma São Paulo capital, zona leste |
 | CNPJ | **32.734.348/0001-07** — dígitos verificadores conferidos |
+| E-mail | marcossalgados058@gmail.com |
 | Pedido mínimo | **20 pacotes mistos** |
 | Prazo de entrega | **Até 2 dias** após o pedido confirmado |
 | Por embalagem | nhoques **500 g** · esfihas **8 unidades** · salgados **25 unidades** |

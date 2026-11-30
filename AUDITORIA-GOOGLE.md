@@ -75,6 +75,7 @@ entra com `transform` sobre posição fixa, então **não empurra conteúdo nenh
 | Dá para mudar de ideia | **Passa** — "Preferências de cookies" no rodapé reabre |
 | Banner acessível por teclado | **Passa** — foco entra, circula dentro, `Esc` registra recusa |
 | Política de privacidade com base legal e direitos do art. 18 | **Passa** |
+| Canal de titular registrável | **Passa** — e-mail `marcossalgados058@gmail.com`, com WhatsApp como alternativa |
 
 > **Postura adotada: opt-out**, por decisão do cliente. A medição começa junto com a página no
 > Brasil e o banner oferece recusar. É o que a maioria dos sites brasileiros faz, mas é a posição
@@ -85,11 +86,11 @@ entra com `transform` sobre posição fixa, então **não empurra conteúdo nenh
 
 ## Exceções aceitas, com a razão
 
-**Links em prosa abaixo de 44px.** O verificador aponta links dentro de frases corridas — o telefone
-no meio de um parágrafo, "página inicial", "Autoridade Nacional de Proteção de Dados". Alargá-los
-para 44px quebraria a entrelinha do texto. A WCAG 2.5.8 isenta explicitamente link embutido em
-sentença, e todos os **links de ação** (botões, telefone no rodapé, "Voltar ao site", faixa legal)
-estão em 44px.
+**Links em prosa abaixo de 44px.** O verificador aponta links dentro de frases corridas — o
+telefone e o e-mail no meio de um parágrafo, "página inicial", "Autoridade Nacional de Proteção de
+Dados". Alargá-los para 44px quebraria a entrelinha do texto. A WCAG 2.5.8 isenta explicitamente
+link embutido em sentença, e todos os **links de ação** (botões, telefone e e-mail no rodapé,
+"Voltar ao site", faixa legal) estão em 44px. A home está com **zero avisos**.
 
 **`overused-font: fraunces`.** Vem da revisão anterior e segue valendo pelo mesmo motivo: trocar a
 tipografia é redesenho, não ajuste. Documentado no `REVISAO-IMPECCABLE.md`.
