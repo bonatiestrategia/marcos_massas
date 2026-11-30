@@ -47,7 +47,7 @@
   --tinta:          #2b201d;
   --tinta-media:    #5f524e;
   --tinta-suave:    #6c5f5a;
-  --logo: url("../imagens/logo-marcos-massas.png");
+  --logo: url("../imagens/logo-marcos-massas.webp");
   --serifada: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Karla", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
