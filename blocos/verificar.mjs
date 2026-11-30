@@ -7,7 +7,8 @@
    máximo mais uma vez para confirmar, e pare.
    ========================================================================== */
 import { chromium } from 'playwright-core';
-import { mkdirSync, readdirSync } from 'node:fs';
+import { mkdirSync, readdirSync, createReadStream, statSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { resolve, basename, dirname } from 'node:path';
 
 const alvo = process.argv[2];
@@ -15,14 +16,43 @@ const alvo = process.argv[2];
 /* Verificação do Search Console por arquivo: googleXXXXXXXX.html na mesma pasta
    que a página, que em site publicado é a raiz do domínio. */
 const arquivoSearchConsole = (() => {
-  try {
-    return readdirSync(dirname(resolve(alvo)))
-      .some(f => /^google[0-9a-f]{16}\.html$/i.test(f));
-  } catch { return false; }
+  /* O arquivo de verificação fica na raiz do site e vale para a propriedade
+     inteira, não por página. Procurar só na pasta da página reprovava toda
+     subpágina de um site corretamente verificado. */
+  const eh = f => /^google[0-9a-f]{16}\.html$/i.test(f);
+  for (const dir of new Set([dirname(resolve(alvo)), resolve('.')])) {
+    try { if (readdirSync(dir).some(eh)) return true; } catch {}
+  }
+  return false;
 })();
 if (!alvo) { console.error('uso: node blocos/verificar.mjs <caminho/index.html>'); process.exit(1); }
 
 const caminho = resolve(alvo);
+
+/* A página é servida por HTTP, não aberta pelo protocolo local de arquivo.
+   Com ativos externos e <link rel="preload" crossorigin>, aquele protocolo
+   recusa a fonte por CORS e inventa erros que não existem no servidor real. */
+const RAIZ = resolve('.');
+const TIPOS = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
+  '.js':'text/javascript; charset=utf-8', '.woff2':'font/woff2', '.webp':'image/webp',
+  '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml',
+  '.xml':'application/xml; charset=utf-8', '.txt':'text/plain; charset=utf-8' };
+const servidor = createServer((req, res) => {
+  let rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (rel.endsWith('/')) rel += 'index.html';
+  const arq = resolve(RAIZ, '.' + rel);
+  if (!arq.startsWith(RAIZ)) { res.writeHead(403).end(); return; }
+  try {
+    if (!statSync(arq).isFile()) throw 0;
+    const ext = arq.slice(arq.lastIndexOf('.'));
+    res.writeHead(200, { 'content-type': TIPOS[ext] || 'application/octet-stream' });
+    createReadStream(arq).pipe(res);
+  } catch { res.writeHead(404, { 'content-type': 'text/plain' }).end('404'); }
+});
+await new Promise(r => servidor.listen(0, '127.0.0.1', r));
+const BASE = 'http://127.0.0.1:' + servidor.address().port;
+const ROTA = '/' + caminho.slice(RAIZ.length + 1).replace(/index\.html$/, '');
+
 const nome = basename(dirname(caminho));
 const saida = resolve('.verificacao', nome);
 mkdirSync(saida, { recursive: true });
@@ -65,7 +95,12 @@ for (const vp of VIEWPORTS) {
   });
   page.on('pageerror', e => erros.push('pageerror: ' + String(e).slice(0, 200)));
 
-  await page.goto('file://' + caminho, { waitUntil: 'load' });
+  /* Resposta de cookies pré-gravada: o banner é testado à parte, e medir o
+     botão flutuante com ele aberto media um estado transitório. */
+  await page.addInitScript(() => {
+    try { localStorage.setItem('mm_cookies_v1', 'aceitar'); } catch (e) {}
+  });
+  await page.goto(BASE + ROTA, { waitUntil: 'load' });
   await page.waitForTimeout(300);
   await page.evaluate(() => window.scrollTo({ top: 200, behavior: 'instant' }));
   await page.waitForTimeout(500);
@@ -271,7 +306,12 @@ for (const vp of VIEWPORTS) {
     /* O contexto morrer aqui significa que o envio NAVEGOU de verdade: sem
        preventDefault e sem action, o contato se perde e a página recarrega. */
     r.formHonesto = { temAction: false, navegou: true, eventoSubmit: false, aviso: [], erro: String(err).slice(0, 120) };
-    await page.goto('file://' + caminho, { waitUntil: 'load' });
+    /* Resposta de cookies pré-gravada: o banner é testado à parte, e medir o
+     botão flutuante com ele aberto media um estado transitório. */
+  await page.addInitScript(() => {
+    try { localStorage.setItem('mm_cookies_v1', 'aceitar'); } catch (e) {}
+  });
+  await page.goto(BASE + ROTA, { waitUntil: 'load' });
     await page.waitForTimeout(1800);
   }
 
@@ -336,5 +376,6 @@ relatorio.resumo = {
   avisos: relatorio.problemas.filter(p => p.nivel === 'aviso').length,
   capturas: saida
 };
+servidor.close();
 console.log(JSON.stringify(relatorio, null, 2));
 process.exit(relatorio.resumo.erros > 0 ? 1 : 0);

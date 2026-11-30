@@ -1,0 +1,9 @@
+# marcosmassas.com.br
+User-agent: *
+Allow: /
+
+# O arquivo de verificação do Search Console não precisa ser indexado;
+# o Google o busca diretamente, não pela busca.
+Disallow: /google2dd807b122c45b74.html
+
+Sitemap: https://www.marcosmassas.com.br/sitemap.xml

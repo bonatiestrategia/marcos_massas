@@ -1,0 +1,194 @@
+<!-- ==========================================================================
+     BANNER DE COOKIES — cole VERBATIM antes de </body>, nas três páginas.
+
+     Postura: OPT-OUT (decisão do cliente). A medição começa junto com a
+     página e o banner oferece recusar. Recusar dispara um consent update
+     de verdade — não é banner decorativo.
+
+     A Europa continua bloqueada por padrão pelo Consent Mode do <head>;
+     este bloco não mexe nisso.
+
+     Depende de: window.gtag e window.dataLayer, já declarados no <head>.
+     ========================================================================== -->
+
+<style>
+  .mm-ck {
+    position: fixed;
+    left: 0; right: 0;
+    bottom: 0;
+    z-index: 9500;                     /* acima do botão de WhatsApp (9000) */
+    background: #ffffff;
+    border-top: 1px solid #d8d8d8;
+    box-shadow: 0 -6px 20px -12px rgba(43, 32, 29, .35);
+    padding: 1.125rem clamp(1rem, 4vw, 2.5rem) calc(1.125rem + env(safe-area-inset-bottom, 0px));
+    font-family: var(--sans, "Karla", system-ui, sans-serif);
+    color: #2b201d;
+    /* Fora da tela por padrão. Fixed + transform não desloca conteúdo: CLS 0. */
+    transform: translateY(110%);
+    transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+  }
+  .mm-ck[data-aberto="1"] { transform: translateY(0); }
+
+  .mm-ck__caixa {
+    max-width: 1180px;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .mm-ck__texto {
+    margin: 0;
+    flex: 1 1 24rem;
+    font-size: .9375rem;
+    line-height: 1.5;
+    max-width: 68ch;
+  }
+  .mm-ck__texto a { color: #c9161b; text-underline-offset: .2em; }
+  .mm-ck__texto a:hover { color: #ab1216; }
+
+  .mm-ck__acoes { display: flex; gap: .625rem; flex: 0 0 auto; }
+  .mm-ck__bt {
+    font: inherit;
+    font-weight: 600;
+    font-size: .9375rem;
+    min-height: 44px;                  /* alvo de toque acessível */
+    padding: .625rem 1.5rem;
+    border-radius: 2px;
+    cursor: pointer;
+    border: 1px solid #2b201d;
+    background: transparent;
+    color: #2b201d;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .mm-ck__bt:hover { background: #f1efec; }
+  .mm-ck__bt--sim {
+    background: #c9161b;               /* branco sobre este vermelho: 5,8:1 */
+    border-color: #c9161b;
+    color: #ffffff;
+  }
+  .mm-ck__bt--sim:hover { background: #ab1216; border-color: #ab1216; }
+  .mm-ck__bt:focus-visible { outline: 3px solid #e61e20; outline-offset: 2px; }
+
+  /* O botão flutuante do WhatsApp sobe enquanto o banner está aberto — e o
+     rodapé precisa reservar o espaço extra, senão o botão passa a cobrir o
+     texto em vez da folga que o próprio bloco do WhatsApp já reserva. */
+  body[data-ck-aberto="1"] .mm-wa { bottom: calc(var(--mm-ck-altura, 120px) + 16px); }
+  body[data-ck-aberto="1"] .mm-rodape {
+    padding-bottom: calc(var(--mm-wa-espaco-rodape, 100px) + var(--mm-ck-altura, 120px));
+  }
+
+  @media (max-width: 640px) {
+    .mm-ck__caixa { gap: .875rem; }
+    .mm-ck__acoes { width: 100%; }
+    .mm-ck__bt { flex: 1 1 0; padding-inline: .75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mm-ck { transition: none; }
+  }
+</style>
+
+<div class="mm-ck" id="mm-ck" role="dialog" aria-modal="false"
+     aria-labelledby="mm-ck-titulo" hidden>
+  <div class="mm-ck__caixa">
+    <p class="mm-ck__texto" id="mm-ck-titulo">
+      Usamos cookies para entender como as pessoas chegam até aqui e como navegam pelo site, e para
+      medir os nossos anúncios. Você pode recusar — a página funciona igual.
+      <a href="/privacidade/">Ver a política de privacidade</a>.
+    </p>
+    <div class="mm-ck__acoes">
+      <button type="button" class="mm-ck__bt" data-ck="recusar">Recusar</button>
+      <button type="button" class="mm-ck__bt mm-ck__bt--sim" data-ck="aceitar">Aceitar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CHAVE = 'mm_cookies_v1';
+  var el = document.getElementById('mm-ck');
+  if (!el) return;
+
+  function gtagSeguro() {
+    if (typeof window.gtag === 'function') return window.gtag;
+    /* Sem o bloco de medição no <head>, o botão não pode quebrar a página. */
+    window.dataLayer = window.dataLayer || [];
+    return function () { window.dataLayer.push(arguments); };
+  }
+
+  function aplicar(escolha) {
+    var v = escolha === 'aceitar' ? 'granted' : 'denied';
+    gtagSeguro()('consent', 'update', {
+      ad_storage: v,
+      ad_user_data: v,
+      ad_personalization: v,
+      analytics_storage: v
+    });
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'cookie_consent', escolha: escolha });
+  }
+
+  function medirAltura() {
+    document.documentElement.style.setProperty('--mm-ck-altura', el.offsetHeight + 'px');
+  }
+
+  var focoAnterior = null;
+
+  function abrir() {
+    focoAnterior = document.activeElement;
+    el.hidden = false;
+    medirAltura();
+    requestAnimationFrame(function () {
+      el.setAttribute('data-aberto', '1');
+      document.body.setAttribute('data-ck-aberto', '1');
+    });
+    var primeiro = el.querySelector('[data-ck="aceitar"]');
+    if (primeiro) primeiro.focus({ preventScroll: true });
+  }
+
+  function fechar() {
+    el.removeAttribute('data-aberto');
+    document.body.removeAttribute('data-ck-aberto');
+    var esconder = function () { el.hidden = true; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) esconder();
+    else setTimeout(esconder, 300);
+    if (focoAnterior && focoAnterior.focus) focoAnterior.focus({ preventScroll: true });
+  }
+
+  function registrar(escolha) {
+    try { localStorage.setItem(CHAVE, escolha); } catch (e) {}
+    aplicar(escolha);
+    fechar();
+  }
+
+  el.addEventListener('click', function (e) {
+    var bt = e.target.closest('[data-ck]');
+    if (bt) registrar(bt.getAttribute('data-ck'));
+  });
+
+  /* Enquanto o banner está aberto, Tab circula dentro dele e Esc recusa —
+     fechar sem escolher deixaria a pessoa sem decisão registrada. */
+  el.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); registrar('recusar'); return; }
+    if (e.key !== 'Tab') return;
+    var f = el.querySelectorAll('button, a[href]');
+    if (!f.length) return;
+    var pri = f[0], ult = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === pri) { e.preventDefault(); ult.focus(); }
+    else if (!e.shiftKey && document.activeElement === ult) { e.preventDefault(); pri.focus(); }
+  });
+
+  addEventListener('resize', function () { if (!el.hidden) medirAltura(); });
+
+  /* Link "Preferências de cookies" do rodapé reabre a escolha. */
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-ck-reabrir]');
+    if (r) { e.preventDefault(); abrir(); }
+  });
+
+  var salvo = null;
+  try { salvo = localStorage.getItem(CHAVE); } catch (e) {}
+  if (salvo === 'aceitar' || salvo === 'recusar') aplicar(salvo);
+  else abrir();
+})();
+</script>

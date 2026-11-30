@@ -55,7 +55,8 @@ o Google gerou. Como o site é o `index.html` da raiz, ele é servido em
 ### O que falta fazer
 
 1. **Adicionar um segundo método de verificação** — ver abaixo. Recomendação do próprio Google.
-2. **Enviar o sitemap** quando existir.
+2. **Enviar o sitemap** no Search Console: `https://www.marcosmassas.com.br/sitemap.xml`
+   (criado em 30/11/2026, com as 3 páginas).
 
 ### Duas coisas que derrubam a verificação
 

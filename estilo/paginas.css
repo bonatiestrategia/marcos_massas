@@ -1,0 +1,298 @@
+/* ===========================================================================
+   Folha das páginas secundárias — /privacidade/ e /contato/
+
+   A página inicial mantém o CSS inline dela, verificado em dezenas de rodadas.
+   Esta folha repete só os tokens e o que as duas páginas de texto usam, no
+   mesmo vocabulário visual: Fraunces para título, Karla para texto, muito ar,
+   alinhamento à esquerda, medida curta, cor da marca escassa.
+
+   Os arquivos de fonte são os mesmos que a home usa — o navegador baixa uma
+   vez e reaproveita nas três páginas.
+   =========================================================================== */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fontes/fraunces-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fontes/fraunces-latin-italic.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Karla";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fontes/karla-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+:root {
+  --branco:         #ffffff;
+  --mesa:           #eeeeee;
+  --cinza:          #e5e5e5;
+  --cinza-linha:    #d8d8d8;
+  --vermelho:       #e61e20;
+  --vermelho-tinta: #c9161b;
+  --vermelho-fundo: #ab1216;
+  --amarelo:        #f6e20d;
+  --tinta:          #2b201d;
+  --tinta-media:    #5f524e;
+  --tinta-suave:    #6c5f5a;
+  --logo: url("../imagens/logo-marcos-massas.png");
+  --serifada: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Karla", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  caret-color: var(--vermelho-tinta);
+  accent-color: var(--vermelho-tinta);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--branco);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--amarelo); color: var(--tinta); }
+
+:focus-visible {
+  outline: 3px solid var(--vermelho);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.env {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* --- pular para o conteúdo ----------------------------------------------- */
+.pular {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--tinta);
+  color: var(--branco);
+  padding: .75rem 1.25rem;
+  z-index: 10000;
+}
+.pular:focus { left: 0; }
+
+/* --- cabeçalho ------------------------------------------------------------ */
+.topo {
+  border-bottom: 1px solid var(--cinza);
+  background: var(--branco);
+}
+.topo__caixa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: clamp(.875rem, 2vw, 1.25rem);
+}
+.marca {
+  display: block;
+  width: clamp(132px, 15vw, 168px);
+  aspect-ratio: 388 / 212;
+  background: var(--logo) center / contain no-repeat;
+}
+.topo__volta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;                 /* alvo de toque: é link de navegação, não prosa */
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--tinta-media);
+  text-decoration: none;
+  border-bottom: 1px solid var(--cinza-linha);
+  white-space: nowrap;
+}
+.topo__volta:hover { color: var(--vermelho-tinta); border-color: currentColor; }
+
+/* --- corpo do documento --------------------------------------------------- */
+.doc { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5.5rem); }
+
+.doc h1 {
+  font-family: var(--serifada);
+  font-variation-settings: "opsz" 48, "SOFT" 100, "WONK" 1;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  margin: 0 0 1rem;
+  max-width: 20ch;
+}
+.doc__data {
+  margin: 0 0 clamp(2.25rem, 5vw, 3.5rem);
+  font-size: .9375rem;
+  color: var(--tinta-suave);
+}
+.doc h2 {
+  font-family: var(--serifada);
+  font-variation-settings: "opsz" 28, "SOFT" 100, "WONK" 0;
+  font-weight: 600;
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -.012em;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 .875rem;
+  max-width: 34ch;
+}
+.doc h3 {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  margin: 1.75rem 0 .5rem;
+}
+.doc p, .doc li { max-width: 68ch; }
+.doc p { margin: 0 0 1.05rem; color: var(--tinta-media); }
+.doc > .env > p:first-of-type { color: var(--tinta); }
+.doc ul, .doc ol { margin: 0 0 1.05rem; padding-left: 1.35rem; color: var(--tinta-media); }
+.doc li { margin-bottom: .5rem; }
+.doc li::marker { color: var(--tinta-suave); }
+.doc strong { color: var(--tinta); font-weight: 600; }
+.doc a { color: var(--vermelho-tinta); text-underline-offset: .2em; }
+.doc a:hover { color: var(--vermelho-fundo); }
+
+/* Bloco de destaque: fato que a pessoa veio buscar. */
+.caixa {
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--mesa);
+  border-left: 1px solid var(--vermelho);
+  max-width: 68ch;
+}
+.caixa > :last-child { margin-bottom: 0; }
+
+/* --- lista de dados (contato) --------------------------------------------- */
+.dados {
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+  display: grid;
+  gap: 1.5rem clamp(2rem, 5vw, 4rem);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  max-width: 60rem;
+}
+.dados__item { margin: 0; }
+.dados__rotulo {
+  display: block;
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--tinta-suave);
+  margin-bottom: .3rem;
+}
+.dados__valor { margin: 0; color: var(--tinta); font-size: 1.0625rem; line-height: 1.5; max-width: none; }
+.dados__valor a { color: var(--vermelho-tinta); }
+
+/* --- botão ----------------------------------------------------------------
+   Seletor com `.doc` de propósito: `.doc a` pinta links de vermelho e tem a
+   mesma especificidade que `.botao` sozinho — o botão saía vermelho sobre
+   vermelho, texto invisível. */
+.doc a.botao, .botao {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 48px;
+  padding: .75rem 1.5rem;
+  background: var(--vermelho-tinta);
+  color: var(--branco);
+  border: 1px solid var(--vermelho-tinta);
+  border-radius: 2px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.doc a.botao:hover, .botao:hover { background: var(--vermelho-fundo); border-color: var(--vermelho-fundo); color: var(--branco); }
+.botao svg { width: 20px; height: 20px; flex: 0 0 auto; }
+
+/* --- mapa sob demanda ------------------------------------------------------ */
+.mapa {
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  border: 1px solid var(--cinza-linha);
+  background: var(--mesa);
+  max-width: 60rem;
+}
+.mapa__convite {
+  display: grid;
+  place-items: center;
+  gap: .875rem;
+  padding: clamp(2rem, 6vw, 3.5rem) 1.25rem;
+  text-align: center;
+}
+.mapa__convite p { margin: 0; max-width: 46ch; font-size: .9375rem; color: var(--tinta-media); }
+.mapa__bt {
+  font: inherit;
+  font-weight: 600;
+  min-height: 48px;
+  padding: .75rem 1.5rem;
+  background: var(--branco);
+  color: var(--tinta);
+  border: 1px solid var(--tinta);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.mapa__bt:hover { background: var(--amarelo); border-color: var(--amarelo); }
+.mapa iframe { display: block; width: 100%; height: clamp(300px, 45vw, 440px); border: 0; }
+
+/* --- rodapé --------------------------------------------------------------- */
+.rodape {
+  background: var(--mesa);
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+.rodape__topo {
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.rodape p, .rodape li { font-size: .9375rem; color: var(--tinta-media); margin: 0; }
+.rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+/* Telefone no rodapé é link de ação, não prosa: merece alvo de dedo. */
+.rodape li > a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 44px; }
+.rodape a { color: var(--tinta-media); }
+.rodape a:hover { color: var(--vermelho-tinta); }
+.rodape .marca { margin-bottom: .85rem; width: clamp(118px, 13vw, 140px); }
+
+.rodape__legal {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--cinza-linha);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  align-items: center;
+  font-size: .875rem;
+  color: var(--tinta-suave);
+}
+/* Alvo de toque de 44px: o texto continua do mesmo tamanho, o que cresce é a
+   área clicável. Dedo não acerta link de 25px de altura. */
+.rodape__legal a, .rodape__legal button {
+  font: inherit;
+  color: var(--tinta-media);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.rodape__legal a:hover, .rodape__legal button:hover { color: var(--vermelho-tinta); }

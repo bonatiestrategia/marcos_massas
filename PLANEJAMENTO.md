@@ -159,9 +159,9 @@ Nenhuma delas usava estética industrial — restrição declarada pelo cliente.
 
 O conteúdo está fechado e os dados reais estão na página. Falta:
 
-1. **Trocar os base64 por arquivos de imagem.** As sete fotos estão embutidas dentro do HTML, o que
-   deixa a página em 1,6 MB. Referenciar `imagens/*.webp` derruba o HTML para ~60 KB e deixa as
-   fotos serem cacheadas e carregadas sob demanda. É o item de maior impacto da lista.
+1. ~~**Trocar os base64 por arquivos de imagem.**~~ **Feito em 30/11/2026.** Fontes e fotos saíram
+   do HTML: a home foi de 1.570 KB para 72 KB de HTML, com os ativos cacheados pelo CDN. Conferido
+   pixel a pixel que nada mudou visualmente.
 2. ~~**Publicar em domínio próprio com HTTPS.**~~ **Feito:** Vercel publicando o branch padrão
    do repositório, com o DNS no Registro.br, em `marcosmassas.com.br`.
 3. ~~**Substituir os IDs de medição.**~~ **Contêiner `GTM-N66FVFHZ` instalado em 24/11/2026.**
