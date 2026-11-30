@@ -38,7 +38,8 @@ São as que reprovam anúncio. Todas passam.
 
 ### Dados estruturados
 
-O `JSON-LD` da home declara um `FoodEstablishment`. O Google pune dado estruturado que afirma o que
+A home e a `/contato/` declaram um `FoodEstablishment`, com o mesmo `@id` e com os perfis de
+Facebook e Instagram em `sameAs`. O Google pune dado estruturado que afirma o que
 a página não mostra, então **conferi uma a uma**: rua, bairro, CEP, cidade, telefone, horário,
 região atendida e as três linhas de produto — **as dez afirmações aparecem no texto visível**.
 
@@ -99,13 +100,12 @@ tipografia é redesenho, não ajuste. Documentado no `REVISAO-IMPECCABLE.md`.
 
 ## Oportunidades, em ordem de retorno
 
-1. **Trocar o link do Facebook pelo endereço canônico.** O que está publicado é um link de
-   *compartilhamento* (`facebook.com/share/1AHcVCikuM/`), que funciona por redirecionamento. O
-   endereço próprio da página (`facebook.com/NomeDaPágina`) é mais estável, aparece legível para
-   quem passa o mouse, e é o que o `sameAs` do `JSON-LD` deveria declarar para o Google ligar o
-   site ao perfil com segurança. ~2 minutos, assim que o endereço estiver em mãos.
-2. **Dados estruturados na `/contato/`.** A página tem endereço, telefone e horário em texto, mas
-   nenhum `JSON-LD`. Repetir ali o `FoodEstablishment` ajuda a busca local. ~15 minutos.
+1. ~~**Trocar o link do Facebook pelo endereço canônico.**~~ **Feito em 30/11/2026.** O link de
+   compartilhamento saiu; entrou `facebook.com/profile.php?id=61594038598552`, junto com o
+   Instagram. Os dois estão no `sameAs` das duas páginas.
+2. ~~**Dados estruturados na `/contato/`.**~~ **Feito em 30/11/2026.** A página ganhou um
+   `FoodEstablishment` com o **mesmo `@id` da home** — é assim que o Google entende que as duas
+   páginas descrevem o mesmo negócio, em vez de criar duas fichas soltas que competem entre si.
 3. ~~**O logo pesa 50 KB.**~~ **Feito em 30/11/2026: 49,5 KB → 16,5 KB**, WebP *near-lossless*,
    67% menor, em todas as páginas.
 
