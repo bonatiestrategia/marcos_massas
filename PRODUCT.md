@@ -107,6 +107,16 @@ explicitamente **orgânico**.
 |---|---|
 | Anos de operação | `[ANOS_MERCADO]` |
 | Nº de clientes atendidos | `[QTD_CLIENTES]` |
+| Fundação, história, tamanho da equipe | sem placeholder — simplesmente não entram |
+| Licença sanitária / alvará | idem |
+
+> **Consequência direta na página `/sobre/`.** Ela foi escrita em 30/11/2026 **sem nada disso**, e
+> por isso fala de *como a empresa trabalha* em vez de *quem a empresa é*: produção própria,
+> processo de cada linha, como o pedido corre, e os fatos conferíveis (CNPJ, validade, rendimento).
+> Qualquer frase do tipo "há mais de X anos" ou "atendemos centenas de clientes" seria invenção.
+> Com o ano de fundação, a história do Marcos, o tamanho da equipe e — principalmente — a licença
+> da vigilância sanitária, a página muda de categoria. A licença é o ativo de confiança mais forte
+> que falta, porque é o que padaria e buffet checam antes de trocar de fornecedor.
 
 **Proibido em qualquer modelo:** preço, nome de cliente, depoimento, selo, certificação, número de
 unidades vendidas, prazo ou percentual que não venha desta tabela. A prova social **já tem material real**: seis avaliações públicas do Google, transcritas

@@ -834,7 +834,9 @@ html { scroll-behavior: smooth; }
   text-underline-offset: .2em;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;                 /* alvo de toque; o texto não muda de tamanho */
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;                  /* "Sobre" é curto demais para virar alvo sozinho */                 /* alvo de toque; o texto não muda de tamanho */
 }
 .rodape__legal a:hover, .rodape__legal button:hover { color: var(--vermelho-tinta); }
 
@@ -1313,8 +1315,9 @@ html { scroll-behavior: smooth; }
 
     <div class="rodape__legal">
       <span>© 2026 Marcos Massas</span>
-      <a href="/privacidade/">Política de Privacidade</a>
+      <a href="/sobre/">Sobre</a>
       <a href="/contato/">Contato</a>
+      <a href="/privacidade/">Política de Privacidade</a>
       <button type="button" data-ck-reabrir>Preferências de cookies</button>
     </div>
   </div>

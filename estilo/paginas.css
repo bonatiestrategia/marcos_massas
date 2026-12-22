@@ -314,6 +314,8 @@ body {
   text-underline-offset: .2em;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
+  min-width: 44px;                  /* "Sobre" é curto demais para virar alvo sozinho */
 }
 .rodape__legal a:hover, .rodape__legal button:hover { color: var(--vermelho-tinta); }

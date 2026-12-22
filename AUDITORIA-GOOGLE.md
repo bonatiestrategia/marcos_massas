@@ -18,7 +18,7 @@ São as que reprovam anúncio. Todas passam.
 | Anunciante identificável | **Passa** | Razão social, CNPJ, endereço completo e telefone no rodapé das 3 páginas e na `/contato/` |
 | Política de privacidade acessível | **Passa** | `/privacidade/`, linkada no rodapé de todas as páginas |
 | Divulgar a coleta de dados | **Passa** | Banner na primeira visita + seção de cookies na política |
-| Destino funcional | **Passa** | 3 páginas respondem 200; 0 erros de console |
+| Destino funcional | **Passa** | 4 páginas respondem 200; 0 erros de console |
 | HTTPS | **Passa** | Vercel serve só por HTTPS; raiz redireciona 308 para `www` |
 | Conteúdo coerente com o anúncio | **Passa** | A página entrega o que a headline promete: catálogo real, sem preço inventado |
 | Sem alegação enganosa | **Passa** | Nenhum preço, prazo, número de clientes ou selo sem origem. As 6 avaliações são do Google, transcritas na íntegra |
@@ -28,11 +28,11 @@ São as que reprovam anúncio. Todas passam.
 
 | Exigência | Situação | Evidência |
 |---|---|---|
-| Rastreável | **Passa** | `robots.txt` responde 200 e libera tudo; `sitemap.xml` com as 3 URLs |
+| Rastreável | **Passa** | `robots.txt` responde 200 e libera tudo; `sitemap.xml` com as 4 URLs |
 | Propriedade verificada | **Passa** | Search Console verificado em 24/11, método de arquivo |
-| Canonical em cada página | **Passa** | As 3 apontam para o próprio endereço, com `www`, batendo com o domínio de produção |
+| Canonical em cada página | **Passa** | As 4 apontam para o próprio endereço, com `www`, batendo com o domínio de produção |
 | Um `<h1>` por página | **Passa** | Medido: 1 em cada |
-| `lang` declarado | **Passa** | `pt-BR` nas 3 |
+| `lang` declarado | **Passa** | `pt-BR` nas 4 |
 | Imagens com texto alternativo | **Passa** | Medido: **0** imagens sem `alt` |
 | Título e descrição dentro do tamanho útil | **Passa** | Títulos de 39 a 69 caracteres; descrições de 153 a 170 |
 
@@ -50,6 +50,7 @@ Medido em viewport de celular (390px), com as fontes e imagens vindo de arquivo:
 | Página | Peso inicial | LCP | CLS |
 |---|---:|---:|---:|
 | `/` | 677 KB | 76 ms | **0** |
+| `/sobre/` | ~240 KB | ~48 ms | **0** |
 | `/privacidade/` | 241 KB | 48 ms | **0** |
 | `/contato/` | 237 KB | 48 ms | **0** |
 
