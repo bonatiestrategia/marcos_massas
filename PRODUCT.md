@@ -92,6 +92,8 @@ explicitamente **orgânico**.
 | CEP | **03716-190** — confirma São Paulo capital, zona leste |
 | CNPJ | **32.734.348/0001-07** — dígitos verificadores conferidos |
 | E-mail | marcossalgados058@gmail.com |
+| Fundação | **12 de fevereiro de 2019** — data de abertura do CNPJ, fato de registro público |
+| Equipe | **cerca de 20 pessoas** — número aproximado, informado pelo próprio dono |
 | Pedido mínimo | **20 pacotes mistos** |
 | Prazo de entrega | **Até 2 dias** após o pedido confirmado |
 | Por embalagem | nhoques **500 g** · esfihas **8 unidades** · salgados **25 unidades** |
@@ -105,18 +107,19 @@ explicitamente **orgânico**.
 
 | Fato | Placeholder |
 |---|---|
-| Anos de operação | `[ANOS_MERCADO]` |
 | Nº de clientes atendidos | `[QTD_CLIENTES]` |
-| Fundação, história, tamanho da equipe | sem placeholder — simplesmente não entram |
+| História da fundação | sem placeholder — simplesmente não entra |
 | Licença sanitária / alvará | idem |
 
-> **Consequência direta na página `/sobre/`.** Ela foi escrita em 30/11/2026 **sem nada disso**, e
-> por isso fala de *como a empresa trabalha* em vez de *quem a empresa é*: produção própria,
-> processo de cada linha, como o pedido corre, e os fatos conferíveis (CNPJ, validade, rendimento).
-> Qualquer frase do tipo "há mais de X anos" ou "atendemos centenas de clientes" seria invenção.
-> Com o ano de fundação, a história do Marcos, o tamanho da equipe e — principalmente — a licença
-> da vigilância sanitária, a página muda de categoria. A licença é o ativo de confiança mais forte
-> que falta, porque é o que padaria e buffet checam antes de trocar de fornecedor.
+> **Como escrever a idade da empresa.** Na página, use sempre **"desde 2019"** ou "desde fevereiro
+> de 2019" — nunca uma duração calculada. "Há 7 anos" fica errado em fevereiro, "há quase 8 anos"
+> fica errado dois meses depois, e ninguém volta para corrigir. O ano é permanente e o leitor faz a
+> conta sozinho.
+>
+> **O que ainda falta para a `/sobre/`.** A história da fundação (como começou, o que levou a montar
+> a fábrica) e, principalmente, a **licença da vigilância sanitária**. A licença é o ativo de
+> confiança mais forte que falta, porque é o que padaria e buffet checam antes de trocar de
+> fornecedor.
 
 **Proibido em qualquer modelo:** preço, nome de cliente, depoimento, selo, certificação, número de
 unidades vendidas, prazo ou percentual que não venha desta tabela. A prova social **já tem material real**: seis avaliações públicas do Google, transcritas
