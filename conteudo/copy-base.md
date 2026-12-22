@@ -24,8 +24,8 @@ prazo ou nome de cliente fora dos placeholders; placeholders sempre visíveis no
 
 **Headline:** Nhoques, esfihas e salgados do mesmo fornecedor
 
-**Subheadline:** Fabricação própria em São Paulo. Um pedido, uma entrega e o mesmo padrão toda
-semana — para lanchonete, padaria, bar e buffet da região metropolitana de São Paulo.
+**Subheadline:** Fabricação própria em São Paulo desde 2019. Um pedido, uma entrega e o mesmo
+padrão toda semana — para lanchonete, padaria, bar e buffet da região metropolitana de São Paulo.
 
 **Ação única:** Falar no WhatsApp
 
@@ -82,8 +82,8 @@ mesma nota.
 **O padrão não muda entre as semanas.** Mesma receita, mesma gramatura, mesmo rendimento no balcão
 — seu cliente encontra o mesmo produto que encontrou na semana passada.
 
-**Você fala com quem produz.** Sem representante no meio. Ajuste de quantidade, troca de item ou
-pedido extra se resolvem direto com a fábrica.
+**Você fala com quem produz.** Cerca de 20 pessoas na fábrica, sem representante no meio. Ajuste
+de quantidade, troca de item ou pedido extra se resolvem direto com quem faz.
 
 **Entrega programada.** A gente combina o dia da semana e ele se repete, para o seu freezer não
 trabalhar no susto.
